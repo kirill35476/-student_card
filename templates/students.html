@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍🎓 {{ title }}</h1>
+
+        <div class="filters">
+            <a href="/students" class="filter-btn {% if not current_grade %}active{% endif %}">Все</a>
+            <a href="/students?grade=7" class="filter-btn {% if current_grade == 7 %}active{% endif %}">7 класс</a>
+            <a href="/students?grade=8" class="filter-btn {% if current_grade == 8 %}active{% endif %}">8 класс</a>
+        </div>
+
+        {% for student in students %}
+        <div class="student-card">
+            <div class="student-name">{{ student.name }}</div>
+            <div class="student-info">
+                {{ student.grade }} класс • Хобби: {{ student.hobby }}
+            </div>
+            <a href="/student/{{ student.name }}">Подробнее →</a>
+        </div>
+        {% else %}
+        <div class="card" style="text-align: center;">Нет учеников в этом классе</div>
+        {% endfor %}
+
+        <div class="count">
+            <a href="/" class="back-link">← На главную</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 style="color: #333; text-align: center;">{{ book.title }}</h1>
+            <p><strong>✍️ Автор:</strong> {{ book.author }}</p>
+            <p><strong>📅 Год издания:</strong> {{ book.year }}</p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="/books" class="back-link">← Назад к списку</a>
+            <a href="/" class="back-link">На главную</a>
+        </div>
+    </div>
+</body>
+</html>

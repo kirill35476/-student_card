@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student.name }} - Профиль</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="avatar">{{ student.name[0] }}</div>
+            <h1 style="color: #333; text-align: center;">{{ student.name }}</h1>
+            <p><strong>📚 Класс:</strong> {{ student.grade }}</p>
+            <p><strong>🎨 Хобби:</strong> {{ student.hobby }}</p>
+            <p><strong>⭐ Статус:</strong>
+                {% if student.grade >= 8 %}
+                    Старшеклассник
+                {% else %}
+                    Младшеклассник
+                {% endif %}
+            </p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="/students" class="back-link">← Назад к списку</a>
+            <a href="/" class="back-link">На главную</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гостевая книга</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💬 Гостевая книга</h1>
+
+        <div class="card">
+            <h2 style="color: #333;">Всего сообщений: {{ messages|length }}</h2>
+        </div>
+
+        {% for msg in messages|reverse %}
+        <div class="message-card">
+            <div>
+                <span class="message-author">{{ msg.author }}</span>
+                <span class="message-date">{{ msg.date }}</span>
+            </div>
+            <div class="message-text">{{ msg.message }}</div>
+        </div>
+        {% endfor %}
+
+        <div class="count">
+            <a href="/" class="back-link">← На главную</a>
+        </div>
+    </div>
+</body>
+</html>
