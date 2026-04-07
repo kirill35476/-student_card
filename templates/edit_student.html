@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать - {{ student.name }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .upload-form {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .preview {
+            margin: 20px auto;
+            text-align: center;
+        }
+        .current-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 10px auto;
+            display: block;
+            border: 3px solid #4CAF50;
+        }
+        .file-input {
+            margin: 20px 0;
+            padding: 10px;
+        }
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .btn-primary {
+            background: #2196F3;
+        }
+        .btn-primary:hover {
+            background: #1976D2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📸 Редактировать: {{ student.name }}</h1>
+
+        <div class="card">
+            <h2 style="color: #333; text-align: center;">Текущая аватарка</h2>
+            <div class="preview">
+                {% if student.avatar %}
+                <img src="{{ student.avatar }}" alt="Аватар" class="current-avatar">
+                {% else %}
+                <div class="avatar" style="margin: 0 auto;">{{ student.name[0] }}</div>
+                <p style="text-align: center; margin-top: 10px;">Аватарка не установлена</p>
+                {% endif %}
+            </div>
+
+            <h2 style="color: #333; text-align: center; margin-top: 30px;">Загрузить новую аватарку</h2>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form class="upload-form" action="/student/{{ student.name }}/upload_avatar" method="post" enctype="multipart/form-data">
+                <div class="file-input">
+                    <input type="file" name="avatar" accept="image/*" required>
+                </div>
+                <button type="submit" class="btn btn-primary">📤 Загрузить аватарку</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: #666;">Поддерживаемые форматы: JPG, PNG, GIF</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="/student/{{ student.name }}" class="back-link">← Вернуться к профилю</a>
+            <a href="/students" class="back-link">К списку учеников</a>
+        </div>
+    </div>
+</body>
+</html>

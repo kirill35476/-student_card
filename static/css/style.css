@@ -199,3 +199,30 @@ a:hover {
     background: rgba(0,0,0,0.2);
     border-radius: 10px;
 }
+
+/* Дополнительные стили для форм и аватарок */
+input[type="file"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    border-color: #4CAF50;
+}
+
+button[type="submit"] {
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #2196F3;
+}
+
+.btn-primary:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+}

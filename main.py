@@ -1,26 +1,34 @@
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, UploadFile, File, Form
 from fastapi.templating import Jinja2Templates
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from typing import Optional
 import jinja2
+import os
+import shutil
+from datetime import datetime
 
 app = FastAPI()
 
-# Подключаем статические файлы (CSS)
+# Создаем папки если их нет
+os.makedirs("static/css", exist_ok=True)
+os.makedirs("static/uploads/avatars", exist_ok=True)
+os.makedirs("templates", exist_ok=True)
+
+# Подключаем статические файлы
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-# Создаем окружение Jinja2 вручную (обходим баг)
+# Создаем окружение Jinja2
 env = jinja2.Environment(
     loader=jinja2.FileSystemLoader("templates"),
     autoescape=True
 )
 
-# Данные
+# Данные учеников (добавим поле avatar)
 students = [
-    {"name": "Маша", "grade": 7, "hobby": "рисование"},
-    {"name": "Петя", "grade": 8, "hobby": "футбол"},
-    {"name": "Аня", "grade": 7, "hobby": "музыка"},
+    {"name": "Маша", "grade": 7, "hobby": "рисование", "avatar": None},
+    {"name": "Петя", "grade": 8, "hobby": "футбол", "avatar": None},
+    {"name": "Аня", "grade": 7, "hobby": "музыка", "avatar": None},
 ]
 
 books = [
@@ -42,13 +50,27 @@ def render(template_name: str, **kwargs):
     return HTMLResponse(content=template.render(**kwargs))
 
 
+# Функция для сохранения аватарки
+def save_avatar(file: UploadFile, student_name: str) -> str:
+    # Создаем уникальное имя файла
+    ext = file.filename.split('.')[-1] if '.' in file.filename else 'jpg'
+    filename = f"{student_name.lower()}_{datetime.now().strftime('%Y%m%d%H%M%S')}.{ext}"
+    filepath = f"static/uploads/avatars/{filename}"
+
+    # Сохраняем файл
+    with open(filepath, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    return f"/static/uploads/avatars/{filename}"
+
+
 # Главная страница
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return render("index.html", request=request)
 
 
-# Ученики с фильтрацией
+# Список учеников с фильтрацией
 @app.get("/students", response_class=HTMLResponse)
 async def students_list(request: Request, grade: Optional[int] = None):
     if grade:
@@ -78,6 +100,52 @@ async def student_profile(request: Request, name: str):
         return render("404.html", request=request, name=name)
 
     return render("profile.html", request=request, student=student)
+
+
+# Страница редактирования ученика (добавление аватарки)
+@app.get("/student/{name}/edit", response_class=HTMLResponse)
+async def edit_student_form(request: Request, name: str):
+    student = None
+    for s in students:
+        if s["name"].lower() == name.lower():
+            student = s
+            break
+
+    if not student:
+        return render("404.html", request=request, name=name)
+
+    return render("edit_student.html", request=request, student=student)
+
+
+# Обработка загрузки аватарки
+@app.post("/student/{name}/upload_avatar")
+async def upload_avatar(request: Request, name: str, avatar: UploadFile = File(...)):
+    # Ищем ученика
+    student = None
+    for i, s in enumerate(students):
+        if s["name"].lower() == name.lower():
+            student = s
+            student_index = i
+            break
+
+    if not student:
+        return render("404.html", request=request, name=name)
+
+    # Проверяем тип файла
+    if not avatar.content_type.startswith('image/'):
+        return render("edit_student.html",
+                      request=request,
+                      student=student,
+                      error="Можно загружать только изображения!")
+
+    # Сохраняем аватарку
+    avatar_path = save_avatar(avatar, student["name"])
+
+    # Обновляем данные ученика
+    students[student_index]["avatar"] = avatar_path
+
+    # Перенаправляем на страницу профиля
+    return RedirectResponse(url=f"/student/{student['name']}", status_code=303)
 
 
 # Список книг

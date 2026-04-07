@@ -5,11 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ student.name }} - Профиль</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border: 3px solid #4CAF50;
+        }
+        .edit-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #FF9800;
+        }
+        .edit-btn:hover {
+            background: #F57C00;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
         <div class="card">
+            {% if student.avatar %}
+            <img src="{{ student.avatar }}" alt="{{ student.name }}" class="profile-avatar">
+            {% else %}
             <div class="avatar">{{ student.name[0] }}</div>
+            {% endif %}
+
             <h1 style="color: #333; text-align: center;">{{ student.name }}</h1>
             <p><strong>📚 Класс:</strong> {{ student.grade }}</p>
             <p><strong>🎨 Хобби:</strong> {{ student.hobby }}</p>
@@ -20,6 +44,10 @@
                     Младшеклассник
                 {% endif %}
             </p>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="/student/{{ student.name }}/edit" class="btn edit-btn">📸 Изменить аватарку</a>
+            </div>
         </div>
 
         <div style="text-align: center;">

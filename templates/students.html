@@ -5,6 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }}</title>
     <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        .student-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+        .student-avatar-placeholder {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: white;
+            vertical-align: middle;
+        }
+        .student-header {
+            display: flex;
+            align-items: center;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -18,9 +46,18 @@
 
         {% for student in students %}
         <div class="student-card">
-            <div class="student-name">{{ student.name }}</div>
-            <div class="student-info">
-                {{ student.grade }} класс • Хобби: {{ student.hobby }}
+            <div class="student-header">
+                {% if student.avatar %}
+                <img src="{{ student.avatar }}" alt="{{ student.name }}" class="student-avatar">
+                {% else %}
+                <div class="student-avatar-placeholder">{{ student.name[0] }}</div>
+                {% endif %}
+                <div>
+                    <div class="student-name">{{ student.name }}</div>
+                    <div class="student-info">
+                        {{ student.grade }} класс • Хобби: {{ student.hobby }}
+                    </div>
+                </div>
             </div>
             <a href="/student/{{ student.name }}">Подробнее →</a>
         </div>
